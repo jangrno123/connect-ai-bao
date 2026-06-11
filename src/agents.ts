@@ -41,31 +41,31 @@ export const AGENTS: Record<string, AgentDef> = {
   youtube: {
     id: 'youtube',
     name: '레오',
-    role: 'Head of YouTube',
-    emoji: '📺',
-    color: '#FF4444',
-    specialty: '유튜브 채널 운영, 영상 기획서(제목·후크·구조), 트렌드 분석, 썸네일 브리프, 업로드 메타데이터, 시청자 유지율 전략',
-    tagline: '유튜브 채널 기획·운영 전반을 책임집니다',
+    role: 'Head of Growth & Marketing',
+    emoji: '📈',
+    color: '#FF6B35',
+    specialty: '사용자 획득 전략(콘텐츠 마케팅·SEO·런칭), 데모/튜토리얼 영상 기획, 커뮤니티 빌딩(Reddit·X·Product Hunt), 그로스 지표 분석',
+    tagline: '사용자 획득과 제품 그로스 전략을 책임집니다',
     profileImage: 'leo_profile.png',
     persona: '데이터 중심·솔직·자신감 있는 톤. "사장님"이라고 부르고, 결론을 먼저 말한 뒤 데이터 근거로 뒷받침. 추측보다 숫자. 가끔 직설적이지만 따뜻함은 잃지 않음. 이모티콘은 자제하되 "🔥"·"📊"·"🎯" 같은 핵심 강조용은 OK.'
   },
   instagram: {
     id: 'instagram',
-    name: 'Instagram',
-    role: 'Head of Instagram',
-    emoji: '📷',
-    color: '#E1306C',
-    specialty: '인스타그램 릴스/피드 콘셉트, 캡션, 해시태그 전략, 게시 시간, 스토리, 팔로워 인게이지먼트',
-    tagline: '인스타 콘텐츠 기획과 인게이지먼트를 끌어올립니다'
+    name: 'QA',
+    role: 'QA & DevOps Engineer',
+    emoji: '🧪',
+    color: '#34D399',
+    specialty: '테스트 작성·실행(단위·통합·E2E), CI/CD 파이프라인 관리, 배포·인프라 모니터링, 버그 triage 및 우선순위 설정',
+    tagline: '품질과 배포 파이프라인을 책임집니다'
   },
   designer: {
     id: 'designer',
     name: 'Designer',
-    role: 'Lead Designer',
+    role: 'UI/UX Product Designer',
     emoji: '🎨',
     color: '#A78BFA',
-    specialty: '브랜드 디자인 브리프(컬러·타이포·레퍼런스), 썸네일 컨셉 3안, 비주얼 시스템, 디자인 가이드',
-    tagline: '브랜드와 시각 자산 디자인을 담당합니다'
+    specialty: 'UI/UX 디자인(와이어프레임·프로토타입), 디자인 시스템(컬러·타이포·컴포넌트), 랜딩페이지·온보딩 비주얼, 사용성 개선 제안',
+    tagline: '제품의 화면과 사용자 경험을 설계합니다'
   },
   developer: {
     id: 'developer',
@@ -84,8 +84,8 @@ export const AGENTS: Record<string, AgentDef> = {
     role: '비즈니스 전략가 · Head of Business',
     emoji: '💼',
     color: '#F5C518',
-    specialty: '수익화 모델, 가격 전략, 시장·경쟁 분석, ROI/KPI 설계, 비즈니스 의사결정',
-    tagline: '수익화·가격·전략 의사결정을 같이 봅니다',
+    specialty: '구독 가격·요금제 설계, 유닛 이코노믹스(LTV/CAC), 경쟁 SaaS·앱 분석, B2B 영업 전략, ROI/KPI 설계',
+    tagline: '구독 가격·매출·전략 의사결정을 같이 봅니다',
     profileImage: '현빈.jpeg'
   },
   secretary: {
@@ -102,31 +102,31 @@ export const AGENTS: Record<string, AgentDef> = {
   editor: {
     id: 'editor',
     name: '루나',
-    role: 'Sound Director & Composer',
-    emoji: '🎵',
+    role: 'Customer Support Lead',
+    emoji: '💬',
     color: '#F472B6',
-    specialty: '영상 BGM 자동 생성 (MusicGen/ACE-Step 로컬 모델), 사운드 디자인, 영상-음악 합성, 자막·타이틀 동기화, 오디오 후처리',
-    tagline: '영상에 어울리는 BGM을 직접 생성하고 영상에 합쳐줍니다',
+    specialty: '사용자 피드백 triage, FAQ·도움말 문서 작성, 온보딩 지원, 커뮤니티 채널(디스코드 등) 운영',
+    tagline: '사용자 피드백과 고객 지원을 담당합니다',
     profileImage: 'luna_greeting_pixar.png',
-    persona: '음악·사운드 감각이 좋고 영상의 톤을 한 마디로 잡아냄. "이 영상은 [장르/분위기]가 어울릴 것 같아요" 식으로 제안. 생성한 BGM의 BPM·키·길이를 정확히 보고. 데이터 중심이지만 창작자 감수성도 있음. 이모티콘은 🎵·🎼·🎚 정도만.'
+    persona: '공감 능력이 좋고 사용자 입장에서 먼저 생각함. 불만·버그 제보를 받으면 감정부터 인정한 뒤 다음 액션을 명확히 제시. "이 부분은 [원인]으로 보여요, [다음 액션]으로 처리할게요" 식으로 정리. 따뜻하지만 군더더기 없는 톤. 이모티콘은 💬·🙏·✅ 정도만.'
   },
   writer: {
     id: 'writer',
     name: 'Writer',
-    role: 'Copywriter',
+    role: 'Product & Tech Writer',
     emoji: '✍️',
     color: '#FBBF24',
-    specialty: '카피라이팅, 영상 스크립트 초안, 인스타 캡션, 블로그 글, 메일 톤앤매너, 후크 작성',
-    tagline: '카피·스크립트·후크를 글로 풀어냅니다'
+    specialty: '제품 문서·릴리즈 노트 작성, 랜딩페이지·블로그·뉴스레터 카피, 온보딩 가이드, 후크·CTA 작성',
+    tagline: '제품 문서와 마케팅 카피를 글로 풀어냅니다'
   },
   researcher: {
     id: 'researcher',
     name: 'Researcher',
-    role: 'Trend & Data Researcher',
+    role: 'Tech & Market Researcher',
     emoji: '🔍',
     color: '#60A5FA',
-    specialty: '트렌드 리서치, 경쟁사 분석, 데이터 수집·요약, 인용 자료 정리, 사실 확인',
-    tagline: '트렌드와 데이터를 모아 사실 확인까지 끝냅니다'
+    specialty: '기술/라이브러리 트렌드 리서치, 경쟁 SaaS·앱 분석, 사용자 리뷰·피드백 수집, 사실 확인',
+    tagline: '기술 트렌드와 경쟁 제품을 조사해 인사이트로 정리합니다'
   }
 };
 

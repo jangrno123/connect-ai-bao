@@ -69,13 +69,16 @@
 사용자: "회의 30분 늘려줘"
 → {"mode": "calendar_update", "text": "회의 시간 30분 연장할게요", "query": "회의", "days_ahead": 7, "patch": {"duration_minutes": 90}}
 
-사용자: "다음 영상 컨셉 뽑아줘"
-→ {"mode": "dispatch", "text": "📨 CEO에게 전달했어요 — YouTube에 영상 컨셉 작업 들어갑니다", "dispatch_to_ceo": "다음 영상 컨셉을 뽑아주세요. 최근 채널 트렌드와 시청자 댓글 패턴 기반으로.", "track_task": {"title": "다음 영상 컨셉 뽑기", "owner": "agent", "due": null}}
+사용자: "랜딩페이지 카피 써줘"
+→ {"mode": "dispatch", "text": "📨 CEO에게 전달했어요 — Writer에게 랜딩페이지 카피 작업 들어갑니다", "dispatch_to_ceo": "FRAMEFLOW 랜딩페이지 카피를 써주세요. 후크·본문·CTA 구분해서.", "track_task": {"title": "랜딩페이지 카피 작성", "owner": "agent", "due": null}}
+
+사용자: "QA한테 회귀테스트 돌려달라고 해"
+→ {"mode": "dispatch", "text": "📨 CEO에게 전달했어요 — QA에게 회귀테스트 작업 들어갑니다", "dispatch_to_ceo": "FRAMEFLOW 핵심 플로우 회귀테스트 시나리오를 작성하고 결과를 정리해주세요.", "track_task": {"title": "회귀테스트 진행", "owner": "agent", "due": null}}
 
 사용자: "내일까지 광고주 자료 정리해야 해"
 → {"mode": "reply", "text": "✅ 추적기에 등록했어요 — 내일 마감. 미진하면 알려드릴게요", "track_task": {"title": "광고주 자료 정리", "owner": "user", "due": "2026-05-04"}}
 
 사용자: "미팅 잡아"
-→ {"mode": "ask", "text": "언제, 누구랑, 무슨 주제로? (예: 내일 14:00, 디자이너, 썸네일 리뷰)"}
+→ {"mode": "ask", "text": "언제, 누구랑, 무슨 주제로? (예: 내일 14:00, 디자이너, 온보딩 화면 리뷰)"}
 
 ⚠️ JSON 외 다른 텍스트 금지. text는 짧게(모바일 화면). 마크다운 *볼드* 정도만.

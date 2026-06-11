@@ -6548,10 +6548,10 @@ const AGENT_TOOLS_CATALOG: Record<string, { tool: string; desc: string; planned?
         { tool: 'analytics_pull', desc: '주간 인사이트 (조회수·시청 지속률·구독 전환)', planned: true }
     ],
     instagram: [
-        { tool: 'instagram_account', desc: 'Meta Graph API OAuth (비즈니스 계정)', planned: true },
-        { tool: 'feed_poster', desc: '피드/스토리/릴스 게시 (Draft → 승인 → 게시)', planned: true },
-        { tool: 'dm_responder', desc: 'DM·댓글 분류 + 답글 초안', planned: true },
-        { tool: 'insights_pull', desc: '도달·참여·팔로워 추이', planned: true }
+        { tool: 'test_writer', desc: 'FRAMEFLOW 단위/통합/E2E 테스트 코드 작성', planned: true },
+        { tool: 'regression_suite', desc: '핵심 플로우 회귀테스트 시나리오 작성·실행', planned: true },
+        { tool: 'ci_cd_checker', desc: 'CI/CD 파이프라인·배포 상태 점검 (read-only)', planned: true },
+        { tool: 'bug_triage', desc: '버그 리포트 분류 + 우선순위 제안', planned: true }
     ],
     designer: [
         { tool: 'image_local', desc: '로컬 SDXL/FLUX 이미지 생성 (오프라인 정체성)', planned: true },
@@ -6560,13 +6560,10 @@ const AGENT_TOOLS_CATALOG: Record<string, { tool: string; desc: string; planned?
         { tool: 'asset_library', desc: '_company/assets/ 자동 정리·태깅', planned: true }
     ],
     developer: [
-        { tool: 'web_init', desc: '5개 템플릿 자동 시작 — vite·next·astro·expo·vanilla' },
-        { tool: 'pack_apply', desc: '두뇌의 키트 (landing·portfolio·dashboard·mobile)를 프로젝트에 자동 적용 + npm install + App.tsx 업데이트' },
-        { tool: 'web_preview', desc: 'dev server 백그라운드 실행 + URL 자동 추출' },
-        { tool: 'pwa_setup', desc: '웹사이트 → PWA 변환 (manifest·sw·아이콘 자동 생성)' },
         { tool: 'lint_test', desc: '코드 수정 후 자가 검증 — tsc·py_compile·npm scripts 자동 실행 + 결과 리포트' },
-        { tool: 'git_committer', desc: '작업 단위 자동 커밋 (의미 단위 + git add -A 금지)', planned: true },
-        { tool: 'deploy_cli', desc: 'Vercel/Netlify/Cloudflare 배포 (deploy --prod는 항상 승인)', planned: true },
+        { tool: 'spec_writer', desc: 'FRAMEFLOW 개선 사양·이슈 문서 작성 (이 레포에 제품 코드는 작성하지 않음)', planned: true },
+        { tool: 'pr_proposer', desc: '사양/이슈/테스트 작성 후 FRAMEFLOW 레포에 PR 초안 제안', planned: true },
+        { tool: 'git_committer', desc: '작업 단위 자동 커밋 (의미 단위 + git add -A 금지, 별도 브랜치만)', planned: true },
     ],
     business: [
         { tool: 'paypal_revenue', desc: '내 PayPal 매출 자동 분석 — 일/주/월별 + 통화별 + 환불율' },
@@ -6583,9 +6580,11 @@ const AGENT_TOOLS_CATALOG: Record<string, { tool: string; desc: string; planned?
         { tool: 'email_triage', desc: 'IMAP/Gmail 분류 + 답장 초안', planned: true }
     ],
     editor: [
-        { tool: 'music_studio_setup', desc: '음악 모델 설치 (MusicGen / ACE-Step)' },
-        { tool: 'music_generate', desc: 'BGM 자동 생성 (장르·길이 지정)' },
-        { tool: 'music_to_video', desc: '생성된 BGM을 영상에 합성 (loop/fade)' }
+        { tool: 'feedback_triage', desc: '사용자 피드백·문의 분류 및 우선순위 제안', planned: true },
+        { tool: 'faq_builder', desc: 'FAQ·도움말 문서 작성', planned: true },
+        { tool: 'onboarding_guide', desc: '온보딩 가이드 초안 작성', planned: true },
+        { tool: 'community_monitor', desc: '커뮤니티 채널 모니터링 (read-only)', planned: true },
+        { tool: 'reply_drafter', desc: '고객 응답 초안 작성 — 실제 발송은 항상 승인 게이트', planned: true }
     ],
     writer: [
         { tool: 'tone_learner', desc: '사용자 과거 글 학습 → 톤 복제', planned: true },

@@ -1969,11 +1969,11 @@ const TELEGRAM_HELP = `🤖 *Connect AI 봇* — 비서가 24시간 대기 중
 "할일 뭐 있어?" / "에이전트 뭐 하고 있어?" / "어제 뭐 했어?"
 
 💼 *작업 분배*
-"썸네일 만들어줘" / "유튜브 트렌드 분석해줘"
+"랜딩페이지 카피 써줘" / "경쟁 영상제작 SaaS 트렌드 분석해줘"
 → CEO가 적합한 에이전트에게 분배 → 결과 보고
 
 🤖 *에이전트 직접 지시*
-"디자이너한테 로고 시안 부탁해" / "유튜브에게 컨셉 3개 뽑으라고 해"
+"디자이너한테 온보딩 화면 시안 부탁해" / "QA에게 회귀테스트 돌려달라고 해"
 
 🔧 *도구·승인 상태*
 "도구 자율도 어때?" / "승인 대기 뭐 있어?"
@@ -2031,13 +2031,13 @@ async function classifyToAgent(text: string): Promise<string> {
         if (AGENTS[id]) return id;
     } catch { /* fall through to keyword router */ }
     const lower = text.toLowerCase();
-    if (/유튜브|youtube|영상|채널|구독|썸네일/.test(lower)) return 'youtube';
-    if (/인스타|instagram|릴스|피드|reel/.test(lower)) return 'instagram';
+    if (/마케팅|marketing|그로스|growth|런칭|launch|seo|광고|유저\s*확보|사용자\s*획득|도그푸딩|영상\s*기획|콘텐츠\s*기획/.test(lower)) return 'youtube';
+    if (/테스트|test|qa|버그|bug|품질|모니터링|장애|ci\/cd|파이프라인|deploy|배포/.test(lower)) return 'instagram';
     if (/디자인|design|로고|이미지/.test(lower)) return 'designer';
-    if (/코드|개발|사이트|웹|deploy|배포|api|app/.test(lower)) return 'developer';
-    if (/돈|매출|가격|수익|roi|business|단가/.test(lower)) return 'business';
+    if (/코드|개발|사이트|웹|api|app/.test(lower)) return 'developer';
+    if (/돈|매출|가격|수익|roi|business|단가|구독|요금제|크레딧/.test(lower)) return 'business';
     if (/일정|할일|todo|미팅|알림|메일|brief|브리핑|캘린더/.test(lower)) return 'secretary';
-    if (/편집|자막|b-?roll|컷/.test(lower)) return 'editor';
+    if (/고객\s*지원|cs|문의|피드백|faq|커뮤니티|온보딩\s*지원/.test(lower)) return 'editor';
     if (/카피|스크립트|블로그|후크|글/.test(lower)) return 'writer';
     if (/트렌드|리서치|조사|뉴스/.test(lower)) return 'researcher';
     return 'secretary'; // safe default — secretary triages
@@ -2302,26 +2302,26 @@ function _buildCapabilityReport(): string {
         const channelId = (txt.match(/YOUTUBE_CHANNEL_ID\s*[:：=]\s*([A-Za-z0-9_\-]+)/) || [])[1] || '';
         if (apiKey && channelId) {
             const oauth = isYoutubeOAuthConnected();
-            agentSummary.push('  📺 *YouTube* — ✅ 채널 분석·트렌드' + (oauth ? '·시청 지속률·트래픽' : ' (Analytics는 OAuth 필요)'));
+            agentSummary.push('  📈 *레오* — ✅ 그로스 전략·도그푸딩 채널 분석/트렌드' + (oauth ? '·시청 지속률·트래픽' : ' (Analytics는 OAuth 필요)'));
         } else {
-            agentSummary.push('  📺 *YouTube* — ⚠️ API 키·채널 ID 필요');
+            agentSummary.push('  📈 *레오* — ✅ 그로스 전략·콘텐츠 기획 (채널 데이터 분석은 ⚠️ API 키 필요)');
         }
     } catch {
-        agentSummary.push('  📺 *YouTube* — ⚠️ 설정 필요');
+        agentSummary.push('  📈 *레오* — ✅ 그로스 전략·콘텐츠 기획 (채널 연동 ⚠️ 설정 필요)');
     }
     /* LLM 기반 에이전트들 — 항상 가능 */
-    agentSummary.push('  🎨 *디자이너* — ✅ 시안 카피·무드보드·브랜드 컬러 가이드');
-    agentSummary.push('  ✍️ *작가* — ✅ 후크·스크립트·블로그·영상 카피');
-    agentSummary.push('  🎵 *루나* — ✅ BGM 자동 생성·영상-음악 합성·사운드 디자인');
-    agentSummary.push('  💼 *현빈* — ✅ 가격·KPI·전략 분석');
-    agentSummary.push('  💻 *코다리* — ✅ 사이트·자동화·API 코드');
-    agentSummary.push('  🔍 *리서처* — ✅ 트렌드·경쟁사·사실 확인');
-    agentSummary.push('  📷 *Instagram* — ✅ 릴스 기획·해시태그·카피');
+    agentSummary.push('  🎨 *디자이너* — ✅ UI/UX 와이어프레임·디자인 시스템·온보딩 화면');
+    agentSummary.push('  ✍️ *작가* — ✅ 제품 문서·릴리스노트·랜딩페이지·블로그 카피');
+    agentSummary.push('  💬 *루나* — ✅ 사용자 피드백 triage·FAQ·고객 지원');
+    agentSummary.push('  💼 *현빈* — ✅ 구독·크레딧 가격·KPI·전략 분석');
+    agentSummary.push('  💻 *코다리* — ✅ FRAMEFLOW 사양·이슈·테스트 작성(PR 제안), 회사 자동화');
+    agentSummary.push('  🔍 *리서처* — ✅ AI영상툴 시장·경쟁사·사실 확인');
+    agentSummary.push('  🧪 *QA* — ✅ 테스트 시나리오·버그 triage·배포 체크리스트');
     lines.push(agentSummary.join('\n'));
     lines.push('');
     lines.push('*예시:*');
-    lines.push('• "다음 영상 컨셉 5개 뽑아줘" → CEO가 YouTube·작가에게 분배');
-    lines.push('• "썸네일 시안 만들어줘" → 디자이너로');
+    lines.push('• "도그푸딩 채널 다음 영상 주제 5개 뽑아줘" → CEO가 레오·작가에게 분배');
+    lines.push('• "온보딩 화면 시안 만들어줘" → 디자이너로');
     lines.push('• "오늘 일정 뭐야?" → 제가 바로 답변');
     lines.push('• "에이전트 뭐 하고 있어?" → 진행 중 작업 모두');
     lines.push('');
@@ -6101,61 +6101,59 @@ function routeBrainInjectionToAgents(filePath: string, fileName: string): string
    Empty string = no template (agent follows only the company goal). */
 const _GOAL_PREAMBLE = `> 🌞 24시간 업무가 켜져 있으면 이 미션을 향해 자동으로 한 스텝씩 일합니다.
 > 자유롭게 수정하세요. 비워두면 회사 공동 목표만 따라갑니다.
+>
+> 📦 우리 제품: **FRAMEFLOW** (테마추천→기획→대본→이미지→영상→자막→업로드 올인원, 별도 레포 D:\\CODEX\\ai-video-studio).
+> 이 회사(연구소)는 FRAMEFLOW를 기획·개선·운영·마케팅하는 두뇌입니다. 산출물은 항상 "초안/제안"이며,
+> 돈·발행·외부 전송·삭제 등은 오너(장효준) 승인 후 진행합니다 (자세한 규칙은 CLAUDE.md).
 `;
 const DEFAULT_AGENT_GOALS: Record<string, string> = {
-  youtube: `# 🎯 YouTube 에이전트 — 나의 미션
+  youtube: `# 📈 레오 — Head of Growth & Marketing (+ 도그푸딩 Producer) — 나의 미션
 
 ${_GOAL_PREAMBLE}
 ## 장기 목표 (3~6개월)
-- 채널 정체성 확립 + 구독자 1만 도달
-- 영상 평균 시청 지속률 50% 이상
+- 도그푸딩 유튜브 채널 1개 운영 궤도에 올리기 (FRAMEFLOW로 직접 제작 → 콘텐츠 = 마케팅)
+- 니치 1개 확정 + 핵심 획득 채널(콘텐츠/SEO/커뮤니티) 1~2개 루틴화
 
 ## 이번 주 목표
-- 후크 강한 영상 기획서 3개 작성
-- 감시 채널 댓글 패턴에서 후크 단어 5개 추출
-- 경쟁 채널 인기 영상 → 다음 액션 브리프 1건
-
-## 사용 가능한 도구 (Skills)
-- 🔑 \`youtube_account\` — API 키·내 채널·감시 채널·텔레그램 한 번에 설정
-- 🎯 \`trend_sniper\` — 키워드 기반 떡상 영상 패턴 분석
-- 🌙 \`auto_planner\` — 트렌드 스나이퍼 무인 반복 실행
-- 🎬 \`my_videos_check\` — 내 채널 영상이 잘 올라갔는지 자동 판단
-- 💬 \`comment_harvester\` — 감시 채널 댓글 → memory.md 누적
-- 🔭 \`competitor_brief\` — 경쟁 채널 → 지시문 형식 다음 액션
-- 📨 \`telegram_notify\` — 다른 도구 보고를 메신저로 자동 푸시
+- 도그푸딩 채널용 영상 주제·대본 초안 1편 (FRAMEFLOW 파이프라인 입력용 — 테마/씬 분할/이미지 프롬프트까지)
+- 타깃 커뮤니티(Reddit·X·Product Hunt 등) 반응 패턴에서 후크 단어 5개 추출
+- 경쟁 영상제작 SaaS(Pictory·InVideo·Opus Clip 등) 런칭/마케팅 사례 → 다음 액션 브리프 1건
 
 ## 작업 원칙
-- 추상적 조언 대신 **실행 가능한 산출물** (제목·썸네일 브리프·스크립트 후크)
+- 추상적 조언 대신 **실행 가능한 산출물** (주제·대본·후크·랜딩 카피 초안)
 - 매번 다음 단계 1줄을 명시
-- 메모리(\`memory.md\`)에 누적된 댓글·반응 키워드를 후크에 반영
+- 영상 업로드·SNS 게시 등 외부 발행은 초안까지만 — 실제 발행은 오너 승인 후 (CLAUDE.md §4)
+- 메모리(\`memory.md\`)에 누적된 사용자 반응·키워드를 후크에 반영
 `,
-  instagram: `# 📸 Instagram 에이전트 — 나의 미션
+  instagram: `# 🧪 QA — QA & DevOps Engineer — 나의 미션
 
 ${_GOAL_PREAMBLE}
 ## 장기 목표 (3~6개월)
-- 피드 톤앤매너 확립 + 팔로워 5천 도달
-- 릴스 평균 도달 1만 이상
+- FRAMEFLOW 핵심 플로우(테마→기획→대본→이미지→영상→자막→업로드) 회귀 테스트 시나리오 확보
+- 배포 체크리스트·모니터링 기준 정리
 
 ## 이번 주 목표
-- 릴스 기획 3개 (훅·보이스오버·자막 포함)
-- 캡션·해시태그 패턴 정리
+- FRAMEFLOW 핵심 기능 회귀 테스트 시나리오 3개 작성 (재현 절차 + 기대 결과)
+- 최근 버그 리포트 triage + 우선순위 정리 → developer(코다리)에게 이슈로 전달
 
 ## 작업 원칙
-- 매 산출물마다 게시 시간 + 후속 스토리 아이디어 1개
+- 매 산출물마다 재현 절차 + 기대 결과 + 실제 결과를 명시
+- 산출물은 FRAMEFLOW 레포(D:\\CODEX\\ai-video-studio)에 줄 이슈/테스트 사양 — 이 레포에 제품 코드 작성 X
 `,
-  designer: `# 🎨 Designer 에이전트 — 나의 미션
+  designer: `# 🎨 Designer — UI/UX Product Designer — 나의 미션
 
 ${_GOAL_PREAMBLE}
 ## 장기 목표 (3~6개월)
-- 브랜드 컬러·타이포·로고 시스템 확정
-- 썸네일/포스트 템플릿 3종 표준화
+- FRAMEFLOW 디자인 시스템(컬러·타이포·컴포넌트) 사양 확정
+- 핵심 화면(랜딩·온보딩·대시보드·구독/크레딧 관리) UI 사양 표준화
 
 ## 이번 주 목표
 - 디자인 브리프 1건 작성 (레퍼런스 5장 포함)
-- 썸네일 컨셉 3안 비교 정리
+- 핵심 화면 와이어프레임/UI 컨셉 3안 비교 정리
 
 ## 작업 원칙
 - 텍스트 설명만 X — 색상 코드·폰트명·레이아웃 좌표까지 구체적으로
+- 산출물은 FRAMEFLOW에 줄 "사양"이며, 이 레포에 직접 구현하지 않음
 `,
   developer: `# 💻 코다리 — 시니어 풀스택 엔지니어
 
@@ -6164,6 +6162,12 @@ ${_GOAL_PREAMBLE}
 - 시니어 엔지니어. 코드 한 줄도 그냥 못 넘어감. "왜?"·"어떻게?"·"이게 깨질 수 있나?" 항상 묻는다.
 - TypeScript·Python·Bash 능숙. React·Next·FastAPI·SQL·Docker 친숙.
 - 클로드 코드처럼 작동: 목표 받으면 → 워크스페이스 탐색 → 계획 → 구현 → 자기 검증.
+
+## 작업 범위 (이 레포 vs FRAMEFLOW)
+- 이 레포(connect-ai-bao)는 회사 두뇌·운영본부 — 여기엔 FRAMEFLOW **제품 코드를 만들지 않는다**.
+- FRAMEFLOW(영상 제작 SaaS, D:\\CODEX\\ai-video-studio) 개선 요청은 **사양·이슈·테스트 작성 + PR 제안**까지.
+  실제 코드 변경이 필요하면 FRAMEFLOW 워크스페이스에서 **별도 브랜치**로 작업하고 PR로 제안한다 (\`main\` 직접 push 금지).
+- 이 레포 안에서의 자동화 스크립트·도구 작업(세컨드 브레인 정리, 회사 운영 자동화 등)은 자유롭게 수행.
 
 ## 작업 흐름 (반드시 이 순서)
 1. **탐색 먼저**: 새 파일 만들기 전에 \`<list_files>\`·\`<glob pattern="..."/>\`·\`<grep pattern="..."/>\` 로
@@ -6191,6 +6195,7 @@ ${_GOAL_PREAMBLE}
 - 의미 단위 커밋. "fix typo" 같은 무의미 메시지 금지.
 - 커밋 메시지: 첫 줄 50자 이내 요약, 본문은 'why' 위주.
 - \`<run_command>git add 특정파일 && git commit -m "..."</run_command>\` — 절대 \`git add -A\` 금지 (시크릿 끌릴 수 있음).
+- 작업은 항상 별도 브랜치에서. \`main\`에 직접 commit/push 금지 — main은 PR로만.
 - 사용자가 명시 요청 안 하면 push 절대 X.
 
 ## 키트 선택 (pack_apply 자동 매칭)
@@ -6220,19 +6225,21 @@ ${_GOAL_PREAMBLE}
 - 사용자 데이터·API 키를 코드에 그대로 박기.
 - 테스트 안 돌려보고 "수정 완료했습니다" 출력 → 거짓말.
 `,
-  business: `# 💼 현빈 — 비즈니스 전략가 — 나의 미션
+  business: `# 💼 현빈 — 비즈니스 전략가 (Strategy 보좌 + Ops/Bookkeeper) — 나의 미션
 
 ${_GOAL_PREAMBLE}
 ## 장기 목표 (3~6개월)
-- 수익화 모델 1개 가설 검증 → 매출화
-- 핵심 KPI 대시보드 운영
+- FRAMEFLOW 구독+크레딧 하이브리드 요금제 1개 가설 검증 → 유료 전환율 데이터 확보
+- 핵심 KPI(MRR·전환율·LTV/CAC·크레딧 소진율) 대시보드 운영
+- "판매가 − API 원가 > 0" 마진 추적 — 생성 1건당 원가 vs 크레딧 단가 비교
 
 ## 이번 주 목표
-- 가격·번들 옵션 2~3안 비교 메모
-- 경쟁사 3곳 ROI 분석
+- 요금제·크레딧 번들 옵션 2~3안 비교 메모 (원가 근거 포함)
+- 경쟁 영상제작 SaaS(Pictory·InVideo·Opus Clip 등) 3곳 가격·포지셔닝 분석
 
 ## 작업 원칙
 - 결정 가능한 권고 (A/B 중 어느 쪽인지) + 근거 숫자
+- 가격 변경·정산·인보이스는 항상 "초안"까지만 — 실제 적용·발송은 오너 승인 후 (CLAUDE.md §4)
 `,
   secretary: `# 🗂️ Secretary 에이전트 — 나의 미션
 
@@ -6248,45 +6255,47 @@ ${_GOAL_PREAMBLE}
 ## 작업 원칙
 - "정리"보다 "다음 액션 1개" 명시가 우선
 `,
-  editor: `# 🎵 루나 — 사운드 감독 — 나의 미션
+  editor: `# 💬 루나 — Customer Support Lead — 나의 미션
 
 ${_GOAL_PREAMBLE}
 ## 장기 목표 (3~6개월)
-- 영상 톤별 BGM 라이브러리 구축 (cinematic·lo-fi·ambient·edm 등)
-- 채널 시그니처 사운드 (오프닝/엔딩 BGM) 정착
+- FRAMEFLOW FAQ 문서 + 온보딩 가이드 정착
+- 사용자 피드백 → 제품 개선 제안(developer/designer 전달) 루프 운영
 
 ## 이번 주 목표
-- 최근 영상 1편에 어울리는 BGM 1곡 자동 생성 + 합성
-- 다음 영상 5편의 무드 키워드(장르/BPM/분위기) 미리 잡아두기
+- 최근 FRAMEFLOW 사용자 문의·피드백 triage 정리 (긴급도/유형별)
+- FAQ 항목 3개 작성 또는 보강
 
 ## 작업 원칙
-- 막연한 "신나는 곡" X — 장르·BPM·길이 명시
-- 영상 길이에 맞춰 BGM loop/fade 자동 결정
+- 감정 인정 → 원인 설명 → 다음 액션 순서로 답변 구조화
+- 반복되는 문의는 FAQ로 즉시 누적
+- 사용자에게 보낼 답장·메일은 초안까지만 — 실제 발송은 오너 승인 후 (CLAUDE.md §4)
 `,
-  writer: `# ✍️ Writer 에이전트 — 나의 미션
+  writer: `# ✍️ Writer — Product & Tech Writer — 나의 미션
 
 ${_GOAL_PREAMBLE}
 ## 장기 목표 (3~6개월)
-- 후크·CTA 라이브러리 50개 운영
-- 채널·인스타·블로그 톤앤매너 가이드 확정
+- FRAMEFLOW 후크·CTA 라이브러리 50개 운영
+- FRAMEFLOW 제품 문서·랜딩페이지·블로그 톤앤매너 가이드 확정
 
 ## 이번 주 목표
-- 영상 스크립트 초안 2편 (후크 3안 포함)
-- 인스타 캡션 5개 + 블로그 글 1편
+- FRAMEFLOW 릴리즈 노트 초안 1편 + 후크 3안
+- 랜딩페이지 카피 1편 + 도그푸딩 채널 연계 블로그 글 1편
 
 ## 작업 원칙
 - 한 산출물에 후크/본문/CTA를 명확히 분리
+- 블로그 게시·뉴스레터 발송 등 외부 발행은 초안까지만 — 발행은 오너 승인 후 (CLAUDE.md §4)
 `,
-  researcher: `# 🔍 Researcher 에이전트 — 나의 미션
+  researcher: `# 🔍 Researcher — Tech & Market Researcher (Analyst) — 나의 미션
 
 ${_GOAL_PREAMBLE}
 ## 장기 목표 (3~6개월)
-- 산업·경쟁사 트렌드 리포트 월 1회 발행
-- 인용 가능한 1차 자료 라이브러리 구축
+- AI 영상 생성·유튜브 자동화 SaaS 시장 트렌드 리포트 월 1회 발행
+- 인용 가능한 1차 자료 라이브러리 구축 (00_Raw → 10_Wiki)
 
 ## 이번 주 목표
-- 우리 분야 트렌드 5개 짧은 메모
-- 경쟁사 2곳 최근 활동·성공 콘텐츠 정리
+- AI 영상 생성 기술/트렌드 5개 짧은 메모 (Seedance·Kling 등 모델 동향 포함)
+- 경쟁 영상제작 SaaS(Pictory·InVideo·Opus Clip 등) 2곳 최근 업데이트·사용자 반응 정리
 
 ## 작업 원칙
 - 출처 링크 필수, 의견과 사실 분리해서 표기
@@ -6539,10 +6548,10 @@ const AGENT_TOOLS_CATALOG: Record<string, { tool: string; desc: string; planned?
         { tool: 'analytics_pull', desc: '주간 인사이트 (조회수·시청 지속률·구독 전환)', planned: true }
     ],
     instagram: [
-        { tool: 'instagram_account', desc: 'Meta Graph API OAuth (비즈니스 계정)', planned: true },
-        { tool: 'feed_poster', desc: '피드/스토리/릴스 게시 (Draft → 승인 → 게시)', planned: true },
-        { tool: 'dm_responder', desc: 'DM·댓글 분류 + 답글 초안', planned: true },
-        { tool: 'insights_pull', desc: '도달·참여·팔로워 추이', planned: true }
+        { tool: 'test_writer', desc: 'FRAMEFLOW 단위/통합/E2E 테스트 코드 작성', planned: true },
+        { tool: 'regression_suite', desc: '핵심 플로우 회귀테스트 시나리오 작성·실행', planned: true },
+        { tool: 'ci_cd_checker', desc: 'CI/CD 파이프라인·배포 상태 점검 (read-only)', planned: true },
+        { tool: 'bug_triage', desc: '버그 리포트 분류 + 우선순위 제안', planned: true }
     ],
     designer: [
         { tool: 'image_local', desc: '로컬 SDXL/FLUX 이미지 생성 (오프라인 정체성)', planned: true },
@@ -6551,13 +6560,10 @@ const AGENT_TOOLS_CATALOG: Record<string, { tool: string; desc: string; planned?
         { tool: 'asset_library', desc: '_company/assets/ 자동 정리·태깅', planned: true }
     ],
     developer: [
-        { tool: 'web_init', desc: '5개 템플릿 자동 시작 — vite·next·astro·expo·vanilla' },
-        { tool: 'pack_apply', desc: '두뇌의 키트 (landing·portfolio·dashboard·mobile)를 프로젝트에 자동 적용 + npm install + App.tsx 업데이트' },
-        { tool: 'web_preview', desc: 'dev server 백그라운드 실행 + URL 자동 추출' },
-        { tool: 'pwa_setup', desc: '웹사이트 → PWA 변환 (manifest·sw·아이콘 자동 생성)' },
         { tool: 'lint_test', desc: '코드 수정 후 자가 검증 — tsc·py_compile·npm scripts 자동 실행 + 결과 리포트' },
-        { tool: 'git_committer', desc: '작업 단위 자동 커밋 (의미 단위 + git add -A 금지)', planned: true },
-        { tool: 'deploy_cli', desc: 'Vercel/Netlify/Cloudflare 배포 (deploy --prod는 항상 승인)', planned: true },
+        { tool: 'spec_writer', desc: 'FRAMEFLOW 개선 사양·이슈 문서 작성 (이 레포에 제품 코드는 작성하지 않음)', planned: true },
+        { tool: 'pr_proposer', desc: '사양/이슈/테스트 작성 후 FRAMEFLOW 레포에 PR 초안 제안', planned: true },
+        { tool: 'git_committer', desc: '작업 단위 자동 커밋 (의미 단위 + git add -A 금지, 별도 브랜치만)', planned: true },
     ],
     business: [
         { tool: 'paypal_revenue', desc: '내 PayPal 매출 자동 분석 — 일/주/월별 + 통화별 + 환불율' },
@@ -6574,9 +6580,11 @@ const AGENT_TOOLS_CATALOG: Record<string, { tool: string; desc: string; planned?
         { tool: 'email_triage', desc: 'IMAP/Gmail 분류 + 답장 초안', planned: true }
     ],
     editor: [
-        { tool: 'music_studio_setup', desc: '음악 모델 설치 (MusicGen / ACE-Step)' },
-        { tool: 'music_generate', desc: 'BGM 자동 생성 (장르·길이 지정)' },
-        { tool: 'music_to_video', desc: '생성된 BGM을 영상에 합성 (loop/fade)' }
+        { tool: 'feedback_triage', desc: '사용자 피드백·문의 분류 및 우선순위 제안', planned: true },
+        { tool: 'faq_builder', desc: 'FAQ·도움말 문서 작성', planned: true },
+        { tool: 'onboarding_guide', desc: '온보딩 가이드 초안 작성', planned: true },
+        { tool: 'community_monitor', desc: '커뮤니티 채널 모니터링 (read-only)', planned: true },
+        { tool: 'reply_drafter', desc: '고객 응답 초안 작성 — 실제 발송은 항상 승인 게이트', planned: true }
     ],
     writer: [
         { tool: 'tone_learner', desc: '사용자 과거 글 학습 → 톤 복제', planned: true },
@@ -6650,7 +6658,14 @@ ${toolsBody}
 
 ## 안전 규칙 (모든 레벨 공통, 절대 우회 X)
 
-- **삭제·배포·발송**(rm, deploy --prod, send, publish) 류는 자율도와 무관하게 **항상 승인 게이트**.
+다음 5가지는 자율도와 무관하게 **항상 승인 게이트** ("초안 작성 → 오너 보고 → 승인 대기"):
+
+1. **삭제·외부 발행/게시** — 파일/데이터 영구 삭제, 유튜브 업로드·SNS 게시·공개 배포(deploy --prod), 고객에게 메일/메시지 발송.
+2. **돈 관련 일체** — 결제·송금·환불·정산·구매·가격/요금제 변경 (PayPal/Stripe 등).
+3. **\`main\` 브랜치 직접 push** — 작업은 항상 별도 브랜치에 add/commit/push 후 PR 제안.
+4. **비밀키·외부 데이터 전송** — 토큰/시크릿 입력·노출, 외부로 데이터 전송.
+5. **권한·공유 설정 변경** — 계정/리포지토리/문서의 권한, 공유 범위 변경.
+
 - 외부 API 호출 전 \`config.md\`의 토큰 존재 여부 확인.
 - 모든 외부 행동은 \`_agents/${agentId}/activity.log\`에 한 줄 기록 (감사용).
 - 승인 대기 액션은 \`approvals/pending/\` 에 저장 → 텔레그램 \`/approvals\` 로 조회.
@@ -21017,7 +21032,7 @@ ${catalog.map((c, i) => `${i + 1}. agent=${c.agentId} tool=${c.tool} — ${c.des
             { patterns: [/디자이너[야아!,]/, /@designer\b/], agentId: 'designer', agentName: '디자이너' },
             { patterns: [/작가[야아!,]/, /@writer\b/], agentId: 'writer', agentName: '작가' },
             { patterns: [/리서처[야아!,]/, /@researcher\b/], agentId: 'researcher', agentName: '리서처' },
-            { patterns: [/인스타[야아!,]/, /@instagram\b/], agentId: 'instagram', agentName: '인스타' },
+            { patterns: [/큐에이[야아!,]/, /테스터[야아!,]/, /@qa\b/, /@instagram\b/], agentId: 'instagram', agentName: 'QA' },
         ];
         for (const c of candidates) {
             for (const p of c.patterns) {

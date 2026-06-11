@@ -2032,9 +2032,9 @@ async function classifyToAgent(text: string): Promise<string> {
     } catch { /* fall through to keyword router */ }
     const lower = text.toLowerCase();
     if (/마케팅|marketing|그로스|growth|런칭|launch|seo|광고|유저\s*확보|사용자\s*획득|도그푸딩|영상\s*기획|콘텐츠\s*기획/.test(lower)) return 'youtube';
-    if (/테스트|test|qa|버그|bug|품질|모니터링|장애|ci\/cd|파이프라인/.test(lower)) return 'instagram';
+    if (/테스트|test|qa|버그|bug|품질|모니터링|장애|ci\/cd|파이프라인|deploy|배포/.test(lower)) return 'instagram';
     if (/디자인|design|로고|이미지/.test(lower)) return 'designer';
-    if (/코드|개발|사이트|웹|deploy|배포|api|app/.test(lower)) return 'developer';
+    if (/코드|개발|사이트|웹|api|app/.test(lower)) return 'developer';
     if (/돈|매출|가격|수익|roi|business|단가|구독|요금제|크레딧/.test(lower)) return 'business';
     if (/일정|할일|todo|미팅|알림|메일|brief|브리핑|캘린더/.test(lower)) return 'secretary';
     if (/고객\s*지원|cs|문의|피드백|faq|커뮤니티|온보딩\s*지원/.test(lower)) return 'editor';
@@ -6659,7 +6659,14 @@ ${toolsBody}
 
 ## 안전 규칙 (모든 레벨 공통, 절대 우회 X)
 
-- **삭제·배포·발송**(rm, deploy --prod, send, publish) 류는 자율도와 무관하게 **항상 승인 게이트**.
+다음 5가지는 자율도와 무관하게 **항상 승인 게이트** ("초안 작성 → 오너 보고 → 승인 대기"):
+
+1. **삭제·외부 발행/게시** — 파일/데이터 영구 삭제, 유튜브 업로드·SNS 게시·공개 배포(deploy --prod), 고객에게 메일/메시지 발송.
+2. **돈 관련 일체** — 결제·송금·환불·정산·구매·가격/요금제 변경 (PayPal/Stripe 등).
+3. **\`main\` 브랜치 직접 push** — 작업은 항상 별도 브랜치에 add/commit/push 후 PR 제안.
+4. **비밀키·외부 데이터 전송** — 토큰/시크릿 입력·노출, 외부로 데이터 전송.
+5. **권한·공유 설정 변경** — 계정/리포지토리/문서의 권한, 공유 범위 변경.
+
 - 외부 API 호출 전 \`config.md\`의 토큰 존재 여부 확인.
 - 모든 외부 행동은 \`_agents/${agentId}/activity.log\`에 한 줄 기록 (감사용).
 - 승인 대기 액션은 \`approvals/pending/\` 에 저장 → 텔레그램 \`/approvals\` 로 조회.
